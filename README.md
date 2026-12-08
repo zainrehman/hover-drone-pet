@@ -2,6 +2,13 @@
 
 An open-source, interactive, always-on-top Windows desktop pet powered by a **60-FPS articulated vector rig** in native C# WPF — zero external dependencies, zero NuGet packages, and compiles in seconds using the built-in Windows .NET compiler.
 
+<p align="center">
+  <img src="docs/animations/showcase.svg" alt="Hover Drone animations: Wave, Happy, and Laser Scan" width="600" />
+</p>
+<p align="center">
+  <img src="docs/animations/actions.svg" alt="Hover Drone animations: Speed Dash and Dock & Recharge" width="440" />
+</p>
+
 Licensed under the **MIT License** — fork it, reskin the avatar, add your own behaviors, and make it yours!
 
 ---

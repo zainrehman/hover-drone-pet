@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#222834" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="chassis" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#fccc4e"/>
+      <stop offset="55%" stop-color="#eaa82a"/>
+      <stop offset="100%" stop-color="#c07c18"/>
+    </linearGradient>
+    <linearGradient id="rotor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd45c"/>
+      <stop offset="60%" stop-color="#dc9822"/>
+      <stop offset="100%" stop-color="#a66614"/>
+    </linearGradient>
+    <radialGradient id="redEye" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ffe1d2"/>
+      <stop offset="45%" stop-color="#ff4836"/>
+      <stop offset="100%" stop-color="#a51216"/>
+    </radialGradient>
+    <radialGradient id="cyanEye" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#e6ffff"/>
+      <stop offset="45%" stop-color="#40ebff"/>
+      <stop offset="100%" stop-color="#1076a5"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#40f0ff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#40f0ff" stop-opacity="0.04"/>
+    </linearGradient>
+    <g id="flame">
+      <path d="M -11 8 Q -9 24 0 36 Q 9 24 11 8 Z" fill="#ff6e19" opacity="0.8"/>
+      <path d="M -7 8 Q -6 20 0 28 Q 6 20 7 8 Z" fill="#ffd244"/>
+      <path d="M -4 8 Q -3 15 0 20 Q 3 15 4 8 Z" fill="#fffce8"/>
+    </g>
+    <g id="rotorPod">
+      <ellipse cx="0" cy="4" rx="20" ry="9" fill="#383e4a" stroke="#1a1d24" stroke-width="2.2"/>
+      <ellipse cx="0" cy="0" rx="21" ry="9.5" fill="url(#rotor)" stroke="#1a1d24" stroke-width="2.2"/>
+      <ellipse cx="0" cy="-0.5" rx="15.5" ry="6" fill="#14171f" stroke="#1a1d24" stroke-width="1.4"/>
+      <line x1="-13" y1="-0.5" x2="13" y2="-0.5" stroke="#aab6c8" stroke-width="2.2" opacity="0.75"/>
+      <line x1="-7" y1="-4.5" x2="7" y2="3.5" stroke="#aab6c8" stroke-width="2" opacity="0.65"/>
+      <line x1="7" y1="-4.5" x2="-7" y2="3.5" stroke="#aab6c8" stroke-width="2" opacity="0.65"/>
+      <ellipse cx="0" cy="-0.5" rx="4" ry="2" fill="#586070" stroke="#1a1d24" stroke-width="1.2"/>
+    </g>
+    <g id="bodyCore">
+      <rect x="-17" y="21" width="34" height="14" rx="5" fill="#383e4a" stroke="#1a1d24" stroke-width="2.2"/>
+      <rect x="-10" y="24" width="20" height="8" rx="3" fill="#586070" stroke="#1a1d24" stroke-width="1.4"/>
+      <rect x="-32" y="-33" width="64" height="58" rx="14" fill="url(#chassis)" stroke="#1a1d24" stroke-width="2.4"/>
+      <rect x="-32" y="-13" width="6" height="22" rx="2" fill="#383e4a" stroke="#1a1d24" stroke-width="1.4"/>
+      <rect x="26" y="-13" width="6" height="22" rx="2" fill="#383e4a" stroke="#1a1d24" stroke-width="1.4"/>
+      <rect x="-13" y="-32" width="26" height="8" rx="3" fill="#586070" stroke="#1a1d24" stroke-width="1.4"/>
+      <line x1="-17" y1="-27" x2="17" y2="-27" stroke="#fff5c8" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+      <circle cx="-23" cy="-23" r="2" fill="#ba7a18"/><circle cx="23" cy="-23" r="2" fill="#ba7a18"/>
+      <circle cx="-23" cy="15" r="2" fill="#ba7a18"/><circle cx="23" cy="15" r="2" fill="#ba7a18"/>
+      <rect x="-20" y="-16" width="40" height="32" rx="9" fill="#383e4a" stroke="#1a1d24" stroke-width="2.2"/>
+      <rect x="-16.5" y="-12.5" width="33" height="25" rx="6.5" fill="#14171f" stroke="#1a1d24" stroke-width="1.4"/>
+      <circle cx="13.5" cy="10.5" r="1.8" fill="#50f082"/>
+    </g>
+  </defs>
+
+  <style>
+    .bob { animation: bob 2.2s ease-in-out infinite; }
+    .hop { animation: hop 0.9s ease-in-out infinite; }
+    .scanBob { animation: scanBob 2.6s ease-in-out infinite; }
+    .waveArm { transform-origin: 28px -4px; animation: waveArm 0.85s ease-in-out infinite; }
+    .flutterL { transform-origin: -28px -4px; animation: flutterL 0.45s ease-in-out infinite; }
+    .flutterR { transform-origin: 28px -4px; animation: flutterR 0.45s ease-in-out infinite; }
+    .flameAnim { transform-origin: 0px 8px; animation: flicker 0.16s ease-in-out infinite alternate; }
+    .blinkEye { transform-origin: 0px 0px; animation: blink 3.2s ease-in-out infinite; }
+    .sweepBeam { transform-origin: 0px 2px; animation: sweep 2.4s ease-in-out infinite; }
+    .star1 { animation: floatStar 1.4s ease-out infinite; }
+    .star2 { animation: floatStar 1.4s ease-out 0.45s infinite; }
+    .star3 { animation: floatStar 1.4s ease-out 0.9s infinite; }
+    .lbl { font: 700 12px "Segoe UI", system-ui, sans-serif; fill: #c3cee0; text-anchor: middle; }
+    @keyframes bob { 0%,100% { transform: translateY(0px) rotate(-4deg); } 50% { transform: translateY(-9px) rotate(-1deg); } }
+    @keyframes hop { 0%,100% { transform: translateY(3px) scale(1.06,0.94); } 50% { transform: translateY(-13px) scale(0.95,1.06); } }
+    @keyframes scanBob { 0%,100% { transform: translateY(0px) rotate(-5deg); } 50% { transform: translateY(-6px) rotate(5deg); } }
+    @keyframes waveArm { 0%,100% { transform: rotate(-108deg); } 50% { transform: rotate(-148deg); } }
+    @keyframes flutterL { 0%,100% { transform: rotate(18deg); } 50% { transform: rotate(38deg); } }
+    @keyframes flutterR { 0%,100% { transform: rotate(-18deg); } 50% { transform: rotate(-38deg); } }
+    @keyframes flicker { from { transform: scaleY(0.84); } to { transform: scaleY(1.18); } }
+    @keyframes blink { 0%,86%,100% { transform: scaleY(1); } 93% { transform: scaleY(0.1); } }
+    @keyframes sweep { 0%,100% { transform: rotate(-16deg); } 50% { transform: rotate(16deg); } }
+    @keyframes floatStar { 0% { opacity: 0; transform: translateY(6px) scale(0.7); } 35% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px) scale(1.2); } }
+  </style>
+
+  <rect width="600" height="220" rx="14" fill="#181c24"/>
+  <rect width="600" height="220" rx="14" fill="url(#grid)"/>
+
+  <!-- 1. Wave & Blink -->
+  <g transform="translate(110, 102) scale(0.92)">
+    <ellipse cx="0" cy="60" rx="34" ry="7" fill="#000" opacity="0.35"/>
+    <g class="bob">
+      <path d="M -18 -32 Q -20 -46 -22 -58" fill="none" stroke="#383e4a" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="-22" cy="-58" r="7" fill="#ffc341" opacity="0.35"/>
+      <circle cx="-22" cy="-58" r="3.4" fill="#ffc341" stroke="#1a1d24" stroke-width="1.4"/>
+      <g transform="translate(-28,-4) rotate(16)">
+        <line x1="0" y1="0" x2="-22" y2="18" stroke="#1a1d24" stroke-width="8.5" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="-22" y2="18" stroke="#586070" stroke-width="4.8" stroke-linecap="round"/>
+        <g transform="translate(-22,18) rotate(-12)"><g class="flameAnim"><use href="#flame"/></g><use href="#rotorPod"/></g>
+      </g>
+      <g class="waveArm">
+        <g transform="translate(28,-4)">
+          <line x1="0" y1="0" x2="22" y2="18" stroke="#1a1d24" stroke-width="8.5" stroke-linecap="round"/>
+          <line x1="0" y1="0" x2="22" y2="18" stroke="#586070" stroke-width="4.8" stroke-linecap="round"/>
+          <g transform="translate(22,18)"><use href="#rotorPod"/></g>
+        </g>
+      </g>
+      <use href="#bodyCore"/>
+      <g class="blinkEye">
+        <circle cx="0" cy="0" r="13" fill="#ff4632" opacity="0.32"/>
+        <circle cx="0" cy="0" r="10.5" fill="#586070" stroke="#1a1d24" stroke-width="1.4"/>
+        <circle cx="0" cy="0" r="8.8" fill="url(#redEye)" stroke="#1a1d24" stroke-width="1.4"/>
+        <circle cx="-2.8" cy="-2.8" r="2.2" fill="#fff" opacity="0.9"/>
+      </g>
+    </g>
+  </g>
+  <text x="110" y="198" class="lbl">Wave &amp; Blink</text>
+
+  <!-- 2. Happy & Petting -->
+  <g transform="translate(300, 102) scale(0.92)">
+    <ellipse cx="0" cy="60" rx="34" ry="7" fill="#000" opacity="0.35"/>
+    <g class="hop">
+      <path d="M -18 -32 Q -20 -46 -22 -58" fill="none" stroke="#383e4a" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="-22" cy="-58" r="7" fill="#ffc341" opacity="0.4"/>
+      <circle cx="-22" cy="-58" r="3.4" fill="#ffc341" stroke="#1a1d24" stroke-width="1.4"/>
+      <g class="flutterL">
+        <g transform="translate(-28,-4)">
+          <line x1="0" y1="0" x2="-22" y2="18" stroke="#1a1d24" stroke-width="8.5" stroke-linecap="round"/>
+          <line x1="0" y1="0" x2="-22" y2="18" stroke="#586070" stroke-width="4.8" stroke-linecap="round"/>
+          <g transform="translate(-22,18) rotate(-20)"><g class="flameAnim"><use href="#flame"/></g><use href="#rotorPod"/></g>
+        </g>
+      </g>
+      <g class="flutterR">
+        <g transform="translate(28,-4)">
+          <line x1="0" y1="0" x2="22" y2="18" stroke="#1a1d24" stroke-width="8.5" stroke-linecap="round"/>
+          <line x1="0" y1="0" x2="22" y2="18" stroke="#586070" stroke-width="4.8" stroke-linecap="round"/>
+          <g transform="translate(22,18) rotate(20)"><g class="flameAnim"><use href="#flame"/></g><use href="#rotorPod"/></g>
+        </g>
+      </g>
+      <use href="#bodyCore"/>
+      <path d="M -12 3 Q -7.5 -6 -3 3 M 3 3 Q 7.5 -6 12 3" fill="none" stroke="#ff6e4b" stroke-width="5.2" stroke-linecap="round" opacity="0.45"/>
+      <path d="M -12 3 Q -7.5 -6 -3 3 M 3 3 Q 7.5 -6 12 3" fill="none" stroke="#ffc37d" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+    <text x="-30" y="-36" fill="#ffe655" font-size="16" font-weight="bold" class="star1">★</text>
+    <text x="6" y="-44" fill="#ffe655" font-size="14" font-weight="bold" class="star2">★</text>
+    <text x="28" y="-32" fill="#ffe655" font-size="15" font-weight="bold" class="star3">★</text>
+  </g>
+  <text x="300" y="198" class="lbl">Happy &amp; Petting</text>
+
+  <!-- 3. Laser Scan -->
+  <g transform="translate(490, 96) scale(0.92)">
+    <ellipse cx="0" cy="64" rx="34" ry="7" fill="#000" opacity="0.35"/>
+    <g class="scanBob">
+      <g class="sweepBeam">
+        <polygon points="0,2 -34,84 34,84" fill="url(#beam)"/>
+        <line x1="-22" y1="54" x2="22" y2="54" stroke="#beffff" stroke-width="2" opacity="0.8"/>
+      </g>
+      <path d="M -18 -32 Q -20 -46 -22 -58" fill="none" stroke="#383e4a" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="-22" cy="-58" r="7.5" fill="#46f0ff" opacity="0.45"/>
+      <circle cx="-22" cy="-58" r="3.4" fill="#46f0ff" stroke="#1a1d24" stroke-width="1.4"/>
+      <g transform="translate(-28,-4) rotate(14)">
+        <line x1="0" y1="0" x2="-22" y2="18" stroke="#1a1d24" stroke-width="8.5" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="-22" y2="18" stroke="#586070" stroke-width="4.8" stroke-linecap="round"/>
+        <g transform="translate(-22,18) rotate(-10)"><g class="flameAnim"><use href="#flame"/></g><use href="#rotorPod"/></g>
+      </g>
+      <g transform="translate(28,-4) rotate(-14)">
+        <line x1="0" y1="0" x2="22" y2="18" stroke="#1a1d24" stroke-width="8.5" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="22" y2="18" stroke="#586070" stroke-width="4.8" stroke-linecap="round"/>
+        <g transform="translate(22,18) rotate(10)"><g class="flameAnim"><use href="#flame"/></g><use href="#rotorPod"/></g>
+      </g>
+      <use href="#bodyCore"/>
+      <circle cx="0" cy="1" r="13" fill="#40ebff" opacity="0.35"/>
+      <circle cx="0" cy="1" r="10.5" fill="#586070" stroke="#1a1d24" stroke-width="1.4"/>
+      <circle cx="0" cy="1" r="8.8" fill="url(#cyanEye)" stroke="#1a1d24" stroke-width="1.4"/>
+      <circle cx="-2.8" cy="-1.8" r="2.2" fill="#fff" opacity="0.95"/>
+    </g>
+  </g>
+  <text x="490" y="198" class="lbl">Laser Scan</text>
+</svg>
