@@ -1,0 +1,15 @@
+# Compiled executables and temporary build artifacts
+*.exe
+*.pdb
+*.obj
+*.bin
+
+# Temporary sprite-extraction scripts and preview sheets
+tools/
+assets/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/
